@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="PT-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Acesso Inteligente (JS)  </title>
+</head>
+<body>
+
+<script>
+    let nome;
+    let idade;
+    let possuicadastro;
+    let possuiautorizaçãoespecial;
+    let estaacompanhado;
+
+    nome = prompt("insira seu Nome:")
+    idade = Number(prompt("insira sua Idade:"));
+    possuicadastro = prompt("Possui cadastro (Sim/Não)");
+    possuiautorizacaoespecial = prompt("Possui Autorizacao Especial? (Sim/Não)");
+    estaacompanhado = prompt("Está Acompanhado? (Sim/Não)");
+
+    //Validação Inicial
+    if (possuicadastro !== "S") {
+        alert(`Acesso Negado!`);
+    } else{
+        
+        //Maior de Idade com Cadastro
+        if (idade >= 18) {
+            alert(`Acesso Liberado, Bem-Vindo, ${Nome}`);
+        } else {
+            // Validação Adicional (OR)
+            if (idade < 18 || possuiautorizacaoespecial !== "S") {
+
+                //IF Aninhado
+                if (estaacompanhado === "S") {
+                    alert("Acesso Permitido com restricao: entrada somente com responsável.");
+                } else{
+                    alert("Acesso Negado: Menor Desacompanhado.");
+                }
+            } else{
+                alert("Acesso Liberado");
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
